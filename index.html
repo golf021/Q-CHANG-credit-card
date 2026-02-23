@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>คู่มือ ชำระบัตรเครดิต</title>
+  <!-- ใช้ไอคอนจาก Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Kanit', sans-serif;
+      background: linear-gradient(135deg, #1a2a6c, #2a3c8f, #4a6cf7);
+      color: #ffffff;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .title {
+      font-size: 2rem;
+      color: #ffd700;
+      margin-bottom: 10px;
+    }
+    
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+    
+    /* Manual Card */
+    .manual-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+    
+    .manual-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+    }
+    
+    .manual-header i {
+      font-size: 2rem;
+      color: #ffd700;
+      background: rgba(255, 215, 0, 0.2);
+      padding: 10px;
+      border-radius: 50%;
+    }
+    
+    .manual-header h2 {
+      font-size: 1.5rem;
+      color: #ffd700;
+    }
+    
+    .manual-images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    
+    .manual-image-container {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 16px;
+      padding: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .manual-image-container:active {
+      transform: translateY(-3px);
+      border-color: #ffd700;
+    }
+    
+    .manual-image {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 215, 0, 0.3);
+    }
+    
+    .image-caption {
+      margin-top: 10px;
+      text-align: center;
+      color: #ffd700;
+      font-size: 1rem;
+      padding: 8px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 30px;
+    }
+    
+    /* Modal สำหรับดูรูปขนาดใหญ่ */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(8px);
+    }
+    
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 80vh;
+      border-radius: 12px;
+      border: 2px solid #ffd700;
+    }
+    
+    .modal-caption {
+      margin: 15px auto;
+      text-align: center;
+      color: #ffd700;
+      font-size: 1.2rem;
+      padding: 10px;
+    }
+    
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 25px;
+      color: #ffd700;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    
+    .nav-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 40px;
+      color: #ffd700;
+      cursor: pointer;
+      padding: 15px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .prev { left: 10px; }
+    .next { right: 10px; }
+    
+    @media (max-width: 600px) {
+      .manual-images {
+        grid-template-columns: 1fr;
+      }
+      
+      .title {
+        font-size: 1.5rem;
+      }
+      
+      .nav-button {
+        width: 45px;
+        height: 45px;
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 class="title">คู่มือ ชำระบัตรเครดิต</h1>
+      <p class="subtitle">8 ขั้นตอน การชำระเงินด้วยบัตรเครดิต</p>
+    </div>
+    
+    <!-- Manual Credit Card -->
+    <div class="manual-card">
+      <div class="manual-header">
+        <i class="fas fa-credit-card"></i>
+        <h2>ขั้นตอนการชำระบัตรเครดิต</h2>
+      </div>
+      
+      <div class="manual-images">
+        <!-- รูปที่ 1-8 -->
+        <div class="manual-image-container" data-index="0">
+          <img src="https://i.postimg.cc/rpfCgk0y/1.jpg" alt="ขั้นตอนที่ 1" class="manual-image">
+          <div class="image-caption"><i class="fas fa-1-circle"></i> ขั้นตอนที่ 1</div>
+        </div>
+        <div class="manual-image-container" data-index="1">
+          <img src="https://i.postimg.cc/KjMPZ39c/2.jpg" alt="ขั้นตอนที่ 2" class="manual-image">
+          <div class="image-caption"><i class="fas fa-2-circle"></i> ขั้นตอนที่ 2</div>
+        </div>
+        <div class="manual-image-container" data-index="2">
+          <img src="https://i.postimg.cc/L4YBkGH8/3.jpg" alt="ขั้นตอนที่ 3" class="manual-image">
+          <div class="image-caption"><i class="fas fa-3-circle"></i> ขั้นตอนที่ 3</div>
+        </div>
+        <div class="manual-image-container" data-index="3">
+          <img src="https://i.postimg.cc/htr9PBrF/4.jpg" alt="ขั้นตอนที่ 4" class="manual-image">
+          <div class="image-caption"><i class="fas fa-4-circle"></i> ขั้นตอนที่ 4</div>
+        </div>
+        <div class="manual-image-container" data-index="4">
+          <img src="https://i.postimg.cc/ydwRrYV8/5.jpg" alt="ขั้นตอนที่ 5" class="manual-image">
+          <div class="image-caption"><i class="fas fa-5-circle"></i> ขั้นตอนที่ 5</div>
+        </div>
+        <div class="manual-image-container" data-index="5">
+          <img src="https://i.postimg.cc/bYtkSbTb/6.jpg" alt="ขั้นตอนที่ 6" class="manual-image">
+          <div class="image-caption"><i class="fas fa-6-circle"></i> ขั้นตอนที่ 6</div>
+        </div>
+        <div class="manual-image-container" data-index="6">
+          <img src="https://i.postimg.cc/y8VZGGzP/7.jpg" alt="ขั้นตอนที่ 7" class="manual-image">
+          <div class="image-caption"><i class="fas fa-7-circle"></i> ขั้นตอนที่ 7</div>
+        </div>
+        <div class="manual-image-container" data-index="7">
+          <img src="https://i.postimg.cc/Jh0BrB0C/8.jpg" alt="ขั้นตอนที่ 8" class="manual-image">
+          <div class="image-caption"><i class="fas fa-8-circle"></i> ขั้นตอนที่ 8</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal สำหรับดูรูปขนาดใหญ่ -->
+  <div id="imageModal" class="modal">
+    <span class="close-modal">&times;</span>
+    <span class="nav-button prev" id="prevBtn">&#10094;</span>
+    <span class="nav-button next" id="nextBtn">&#10095;</span>
+    <img class="modal-content" id="modalImage">
+    <div class="modal-caption" id="modalCaption"></div>
+  </div>
+
+  <script>
+    // ข้อมูลรูปภาพ
+    const images = [
+      { src: 'https://i.postimg.cc/rpfCgk0y/1.jpg', caption: 'ขั้นตอนที่ 1' },
+      { src: 'https://i.postimg.cc/KjMPZ39c/2.jpg', caption: 'ขั้นตอนที่ 2' },
+      { src: 'https://i.postimg.cc/L4YBkGH8/3.jpg', caption: 'ขั้นตอนที่ 3' },
+      { src: 'https://i.postimg.cc/htr9PBrF/4.jpg', caption: 'ขั้นตอนที่ 4' },
+      { src: 'https://i.postimg.cc/ydwRrYV8/5.jpg', caption: 'ขั้นตอนที่ 5' },
+      { src: 'https://i.postimg.cc/bYtkSbTb/6.jpg', caption: 'ขั้นตอนที่ 6' },
+      { src: 'https://i.postimg.cc/y8VZGGzP/7.jpg', caption: 'ขั้นตอนที่ 7' },
+      { src: 'https://i.postimg.cc/Jh0BrB0C/8.jpg', caption: 'ขั้นตอนที่ 8' }
+    ];
+    
+    let currentIndex = 0;
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    const modalCaption = document.getElementById('modalCaption');
+    const closeModal = document.querySelector('.close-modal');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    // เปิด modal เมื่อคลิกที่รูป
+    document.querySelectorAll('.manual-image-container').forEach((container, index) => {
+      container.addEventListener('click', () => {
+        currentIndex = index;
+        modal.style.display = 'flex';
+        modal.style.flexDirection = 'column';
+        modal.style.justifyContent = 'center';
+        modal.style.alignItems = 'center';
+        modalImg.src = images[currentIndex].src;
+        modalCaption.textContent = images[currentIndex].caption;
+      });
+    });
+
+    // ปิด modal
+    closeModal.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+
+    // เปลี่ยนรูป
+    function changeImage(direction) {
+      currentIndex += direction;
+      if (currentIndex < 0) currentIndex = images.length - 1;
+      if (currentIndex >= images.length) currentIndex = 0;
+      modalImg.src = images[currentIndex].src;
+      modalCaption.textContent = images[currentIndex].caption;
+    }
+
+    prevBtn.addEventListener('click', () => changeImage(-1));
+    nextBtn.addEventListener('click', () => changeImage(1));
+
+    // กดปุ่มบนคีย์บอร์ด
+    document.addEventListener('keydown', (e) => {
+      if (modal.style.display === 'flex') {
+        if (e.key === 'ArrowLeft') changeImage(-1);
+        if (e.key === 'ArrowRight') changeImage(1);
+        if (e.key === 'Escape') modal.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
